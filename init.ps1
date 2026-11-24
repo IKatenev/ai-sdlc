@@ -5,6 +5,11 @@
 .EXAMPLE
   .\init.ps1 -ProjectPath "C:\path\to\project"
   .\init.ps1 -ProjectPath "C:\path\to\project" -Profile wordpress
+  .\init.ps1 -ProjectPath "C:\path\to\project" -Profile woocommerce -Turnkey
+
+  Profiles: wordpress, woocommerce (= wordpress + woocommerce), frontend,
+  nextjs (= frontend + nextjs), fullstack (= frontend + fullstack), laravel (= frontend + laravel).
+  -Turnkey adds brief/design-sources/acceptance/deployment/handover files for a full project.
 
 .NOTES
   Safe to rerun. This script never overwrites or deletes existing files; it only
@@ -15,7 +20,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$ProjectPath,
-    [ValidateSet('wordpress', 'frontend', 'fullstack')][string]$Profile
+    [ValidateSet('wordpress', 'woocommerce', 'frontend', 'nextjs', 'fullstack', 'laravel')][string]$Profile,
+    [switch]$Turnkey
 )
 
 Set-StrictMode -Version 2
@@ -26,6 +32,27 @@ $Utf8 = New-Object System.Text.UTF8Encoding($false)
 $Tools = 'claude,codex,opencode'   # one string: unquoted a,b,c is an array in PowerShell
 $TemplateRoot = $PSScriptRoot
 $script:Warnings = 0
+
+# A profile is composed from parts in profiles\; the first part is the base checklist.
+$ProfileParts = @{
+    wordpress   = @('wordpress')
+    woocommerce = @('wordpress', 'woocommerce')
+    frontend    = @('frontend')
+    nextjs      = @('frontend', 'nextjs')
+    fullstack   = @('frontend', 'fullstack')
+    laravel     = @('frontend', 'laravel')
+}
+# Skills each part relies on; missing ones only produce a warning (see SKILLS.md).
+$SkillHints = @{
+    base        = @('pragmatic-orchestration', 'bug-fix-protocol')
+    wordpress   = @('wordpress-router', 'wp-wpcli-and-ops', 'wp-plugin-development')
+    woocommerce = @('woocommerce-plugin-dev', 'woo-checkout-qa')
+    frontend    = @('playwright-cli', 'web-quality-audit')
+    nextjs      = @('shadcn')
+    fullstack   = @()
+    laravel     = @()
+}
+$TurnkeyFiles = @('brief.md', 'design-sources.md', 'acceptance.md', 'deployment.md', 'handover.md')
 
 function Say([string]$Tag, [string]$Msg) { Write-Host ('  [{0}] {1}' -f $Tag, $Msg) }
 function Warn([string]$Msg) { Write-Host "  [warn] $Msg" -ForegroundColor Yellow; $script:Warnings++ }
@@ -95,7 +122,16 @@ if ($ProjectRoot.Equals($tplRoot, [StringComparison]::OrdinalIgnoreCase) -or
 $agentsTpl = Get-Template 'templates\AGENTS.md'
 $claudeTpl = Get-Template 'templates\CLAUDE.md'
 $contextTpl = Get-Template 'templates\project-context.md'
-$profileTpl = if ($Profile) { Get-Template "profiles\$Profile.md" } else { $null }
+$profileTpl = $null
+if ($Profile) {
+    $parts = foreach ($part in $ProfileParts[$Profile]) {
+        (Get-Template "profiles\$part.md") -replace '(?m)^<!-- ai-sdlc:profile=[\w-]+ -->\r?\n', ''
+    }
+    $composed = ("<!-- ai-sdlc:profile=$Profile -->`n<!-- composed from: {0} -->`n" -f ($ProfileParts[$Profile] -join ' + ')) + ($parts -join "`n")
+    $profileTpl = $composed.Replace('{{AI_SDLC_ROOT}}', $tplRoot)
+}
+$turnkeyTpl = @{}
+if ($Turnkey) { foreach ($f in $TurnkeyFiles) { $turnkeyTpl[$f] = Get-Template "templates\turnkey\$f" } }
 
 $profilePath = Join-Path $ProjectRoot '.ai-sdlc\profile.md'
 if ($Profile -and (Test-Path -LiteralPath $profilePath)) {
@@ -149,6 +185,22 @@ if ($Profile) {
     else { New-FileIfMissing '.ai-sdlc\profile.md' $profileTpl }
 }
 
+if ($Turnkey) {
+    foreach ($f in $TurnkeyFiles) { New-FileIfMissing ".ai-sdlc\$f" $turnkeyTpl[$f] }
+}
+
+# ---- 4. Skills check (warning only) ------------------------------------------
+
+$wanted = @($SkillHints['base'])
+if ($Profile) { foreach ($part in $ProfileParts[$Profile]) { $wanted += $SkillHints[$part] } }
+$skillRoots = @((Join-Path $env:USERPROFILE '.claude\skills'), (Join-Path $env:USERPROFILE '.agents\skills'))
+$missingSkills = @($wanted | Select-Object -Unique | Where-Object {
+        $name = $_
+        -not @($skillRoots | Where-Object { Test-Path -LiteralPath (Join-Path $_ "$name\SKILL.md") }).Count
+    })
+if ($missingSkills.Count -gt 0) { Warn ("skills not found on this PC: {0}. Work continues without them; see SKILLS.md." -f ($missingSkills -join ', ')) }
+else { Say 'ok' 'skills used by this profile are installed' }
+
 # ---- Done --------------------------------------------------------------------
 
 Write-Host ''
@@ -157,5 +209,7 @@ Write-Host "  cd `"$ProjectRoot`""
 Write-Host '  claude    # Claude Code'
 Write-Host '  codex     # Codex'
 if ($Profile) { Write-Host "Then ask it: Run the setup in .ai-sdlc/profile.md and fill .ai-sdlc/project-context.md." }
-else { Write-Host "Optional: .\init.ps1 -ProjectPath `"$ProjectRoot`" -Profile wordpress|frontend|fullstack" }
+else { Write-Host "Optional: .\init.ps1 -ProjectPath `"$ProjectRoot`" -Profile wordpress|woocommerce|frontend|nextjs|fullstack|laravel [-Turnkey]" }
+if ($Turnkey) { Write-Host "Turnkey: fill .ai-sdlc/brief.md with the user first, then design-sources.md; acceptance.md and deployment.md before launch." }
+Write-Host "Site/project MCP servers go into project configs only (see README, section MCP)."
 exit 0

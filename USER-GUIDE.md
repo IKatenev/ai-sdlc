@@ -11,7 +11,7 @@
 | **Промпт:** | текст для AI-агента, это не команда | чат Claude Code / Codex / OpenCode |
 | `/opsx:...`, `$openspec-...` | slash-команды и скиллы агента | чат агента, не терминал |
 
-> **⚠ Сначала сделай один раз (п. 0.1).** Сейчас на этом ПК `python3` указывает на заглушку Microsoft Store, поэтому Porch не запускается. Без этой правки делегирование и review работать не будут.
+> **На новом ПК сначала п. 0.1.** На этом ПК исправлено и проверено 24.11.2026: `python3` указывает на `%LOCALAPPDATA%\Python\bin`, Porch запускается.
 
 ---
 
@@ -120,10 +120,11 @@ claude --version
 | `<проект>\.claude\skills\openspec-*` | OpenSpec (ставит `init.ps1`) | Claude Code |
 | `<проект>\.agents\skills\openspec-*` | OpenSpec | Codex |
 | `<проект>\.opencode\skills\openspec-*` | OpenSpec | OpenCode |
-| `~\.claude\skills\` | `pragmatic-orchestration`, `coordinator-mode`, `bug-fix-protocol`, `code-that-fits-in-your-head`, `find-skills`, `novamira` | Claude Code |
-| `~\.agents\skills\` | всё перечисленное выше, а также `wp-*`, `woocommerce-*`, `woo-*`, `wordpress-router`, `ui-ux-pro-max`, `web-design-guidelines`, `design-taste-frontend`, `design-fidelity-qa` | Codex |
+| `~\.claude\skills\` | процесс, дизайн, качество/SEO, WordPress/WooCommerce, `shadcn`, `playwright-cli` (полный список в [SKILLS.md](SKILLS.md)) | Claude Code |
+| `~\.agents\skills\` | то же, плюс источники ссылок для Claude Code | Codex |
+| плагины Claude Code | `frontend-design`, `chrome-devtools-mcp`, `php-lsp` | Claude Code |
 
-> **⚠** WordPress/WooCommerce- и дизайн-скиллы лежат только в `~\.agents\skills` и **не подключены** к Claude Code (в `~\.claude\skills` есть ссылки только на 6 скиллов). Для WordPress-проектов удобнее оркестрировать через Codex или попросить Claude Code прочитать нужный `SKILL.md` по пути `C:\Users\Ivan\.agents\skills\<имя>\SKILL.md`.
+> Скиллы из `~\.agents\skills` попадают в Claude Code через ссылки, их создаёт `tools\sync-agent-skills.ps1`. Скиллы `openspec-*` глобально не держим: личный скилл в Claude Code перекрывает проектный с тем же именем, а проектные OpenSpec ставит сам под свою версию.
 
 ---
 
@@ -199,14 +200,17 @@ git -C "C:\path\to\project" diff -- AGENTS.md CLAUDE.md
 
 ### 2.3. Выбор профиля
 
-| Профиль | Когда | Что добавляет в чек-лист |
-|---|---|---|
-| `wordpress` | сайт, тема, плагин; WooCommerce, Elementor, ACF, Gutenberg | локальное окружение, WP-CLI, PHPCS/PHPStan, правила безопасности WP, без правок ядра |
-| `frontend` | vanilla HTML/CSS/JS, React, Vite | скрипты package.json, стили и токены, проверка в браузере, доступность |
-| `fullstack` | Next.js, отдельные frontend и backend, API + БД | миграции, проверки всех слоёв, секреты, контракты API |
-| без профиля | скрипты, библиотеки, всё остальное | только общие правила |
+| Профиль | Собран из | Когда | Что добавляет в чек-лист |
+|---|---|---|---|
+| `wordpress` | wordpress | сайт, тема, плагин; Elementor, ACF, Gutenberg | окружение и версии, WP-CLI, PHPCS/PHPStan/PHPCompatibilityWP, безопасность WP, конструкторы без HTML-заглушек, MCP сайта через `tools\add-wp-mcp.ps1` |
+| `woocommerce` | wordpress + woocommerce | магазин | HPOS, API WooCommerce, тестовые платежи, обновления через staging, приёмка магазина |
+| `frontend` | frontend | статика (HTML/SCSS/JS/Vite), React + Vite | скрипты, стили и токены, дизайн-источники, браузер на 1440/1024/768/390, доступность, CWV, SEO |
+| `nextjs` | frontend + nextjs | Next.js | рендеринг по маршрутам, данные и авторизация, секреты, Metadata API, `next-devtools-mcp` |
+| `fullstack` | frontend + fullstack | другие приложения с API и БД | миграции, контракты API, авторизация, окружения и деплой, проверки всех слоёв |
+| `laravel` | frontend + laravel | Laravel и PHP без фреймворка | версии, Laravel Boost, Form Requests/Policies/миграции, Pest/Pint/Larastan |
+| без профиля | — | скрипты, библиотеки, всё остальное | только общие правила |
 
-Профиль — это просто чек-лист для агента. Он ничего не устанавливает.
+Профиль — это чек-лист и правила для агента. Он ничего не устанавливает. Флаг `-Turnkey` (с любым профилем или без) добавляет файлы проекта под ключ, см. п. 5.6.
 
 ### 2.4. Донастройка после инициализации (обязательно)
 
@@ -251,7 +255,10 @@ Inspect this project and fill .ai-sdlc/project-context.md with verified facts on
 | Команда | Что делает | Когда |
 |---|---|---|
 | `.\init.ps1 -ProjectPath "C:\abs\path"` | общая инициализация | любой проект |
-| `.\init.ps1 -ProjectPath "C:\abs\path" -Profile wordpress` | + профиль (`wordpress`/`frontend`/`fullstack`) | при первой настройке или смене профиля |
+| `.\init.ps1 -ProjectPath "C:\abs\path" -Profile wordpress` | + профиль (`wordpress`/`woocommerce`/`frontend`/`nextjs`/`fullstack`/`laravel`) | при первой настройке или смене профиля |
+| `.\init.ps1 -ProjectPath "C:\abs\path" -Profile woocommerce -Turnkey` | + файлы проекта под ключ | сайт или приложение под ключ |
+| `.\tools\add-wp-mcp.ps1 -SitePath "C:\...\Local Sites\<сайт>" -Clients claude,codex,opencode` | MCP сайта LocalWP в проектные конфиги, без паролей | нужен Elementor MCP или MCP Adapter |
+| `.\tools\sync-agent-skills.ps1` | ссылки на скиллы из `~\.agents\skills` в `~\.claude\skills` | после установщиков, пишущих только в `~\.agents\skills` |
 | `openspec config list` | показывает глобальный профиль OpenSpec | если `init.ps1` ругается на профиль |
 | `openspec config profile` | меняет профиль (интерактивно) | профиль не `custom` или нет `verify` |
 | `openspec update` | обновляет OpenSpec-скиллы и команды в проекте | после обновления OpenSpec CLI |
@@ -427,7 +434,7 @@ and verify the tasks before accepting. Report what you accepted and why.
 
 > Porch-исполнитель работает **без песочницы и подтверждений** прямо в папке проекта. Поэтому дерево перед запуском должно быть чистым (`git status`): тогда всё, что сделал worker, видно в `git diff` и откатывается точечно по его файлам (см. 4.5).
 
-> Перед запуском проверь `opencode mcp list`: worker получает и глобальные MCP-серверы (WordPress.com, Elementor и т.п.). Отключи те, что не относятся к проекту, особенно с правом записи.
+> Worker получает глобальный конфиг OpenCode и `opencode.json` проекта. По правилу ai-sdlc MCP сайтов лежат только в проектных конфигах, поэтому чужой сайт worker не видит. Итоговый набор проверяй командой `opencode debug config` в папке проекта.
 
 Проверено: на этом ПК ранее успешно завершился запуск `opencode-go-glm-5.3-flash` (`delegate list --all`).
 
@@ -564,39 +571,72 @@ Worker'ы, запущенные с `--detach`, продолжают работа
 
 ## 5. Особенности типов проектов
 
+Общие решения по стеку, дизайну, качеству, версиям и MCP записаны в блоке `AGENTS.md` каждого проекта: их читают и оркестратор, и исполнители. Профиль добавляет чек-лист и правила своего стека.
+
 ### 5.1. WordPress / WooCommerce / Elementor
 
-- **Профиль:** `-Profile wordpress`.
-- **Оркестратор:** удобнее Codex, потому что он видит скиллы `wp-*`, `woocommerce-*`, `woo-*`, `wordpress-router`. Подходящие: `wp-project-triage` (разведка проекта), `woocommerce-plugin-dev`, `woo-checkout-qa`, `woocommerce-upgrade-safety`, `wp-wpcli-and-ops`, `wp-phpstan`, `wp-plugin-development`, `wp-block-development`, `wp-env`.
-- **Правила профиля:** не править ядро WP и чужие плагины/темы (только child theme, хуки, свой код); изменения в БД и контенте описывать в OpenSpec change и делать воспроизводимыми через WP-CLI; sanitize, escape, nonce, capability checks; никаких `wp db reset/import` и `search-replace` вне локального окружения без твоего «да».
-- **MCP:** на ПК уже есть `wordpress-studio` (Codex), Elementor MCP для локального сайта (`audio-atelier-elementor` в Codex на `localhost:10017`, `city-pro-elementor` в Claude Code), WordPress.com-коннектор в Claude. Используй их **только для того сайта, к которому они привязаны**. Elementor MCP нужен, когда меняются страницы и шаблоны Elementor; для PHP-кода темы или плагина он не нужен.
-- **Проверка:** PHPCS/PHPStan/PHPUnit, если они есть в проекте; плюс ручной прогон в браузере на локальном сайте (корзина, checkout).
+- **Профиль:** `-Profile wordpress`, для магазина `-Profile woocommerce` (включает все правила WordPress).
+- **Оркестратор:** Claude Code или Codex, оба видят скиллы `wordpress-router`, `wp-project-triage`, `wp-wpcli-and-ops`, `wp-plugin-development`, `wp-rest-api`, `wp-performance`, `wp-phpstan`, `wp-block-*`, `wp-playground`, `blueprint`, `wp-builder-adapter`, `wp-release-check`, `woocommerce-plugin-dev`, `woo-checkout-qa`, `woo-plugin-evaluator`.
+- **Правила:** не править ядро WP и чужие плагины/темы (только дочерняя тема, хуки, свой плагин); конструкторы — нативной редактируемой структурой, без HTML-заглушек на всю страницу; изменения БД и контента описывать в OpenSpec и делать воспроизводимыми через WP-CLI; `wp db export` перед изменениями БД, `wp search-replace` сначала с `--dry-run`; sanitize, escape, nonce, capability checks.
+- **WooCommerce:** заказы и товары только через API WooCommerce (учёт HPOS); платежи только в тестовом режиме на local/staging; обновления WooCommerce и расширений — сначала на staging с прогоном корзины, оформления, писем и возврата.
+- **Старые сайты:** агент сначала фиксирует минимальные версии PHP/WP; совместимость кода проверяется PHPCompatibilityWP, старые связки WP/PHP поднимаются в LocalWP или WordPress Playground.
+- **MCP:** только в проектных конфигах. Elementor MCP или другой сервер MCP Adapter для сайта LocalWP подключается без паролей одной командой:
+  ```powershell
+  .\tools\add-wp-mcp.ps1 -SitePath "C:\Users\Ivan\Local Sites\<сайт>" -Clients claude,codex,opencode
+  ```
+  Сайт должен быть запущен в LocalWP. Для Codex проект должен быть доверенным.
+- **Проверка:** PHPCS/PHPStan/PHPUnit проекта; браузер на 1440/1024/768/390; для магазина — приёмка из профиля.
 
-### 5.2. Vanilla frontend, React, Vite
+### 5.2. Статические сайты и React + Vite
 
 - **Профиль:** `-Profile frontend`.
-- **Правила:** тот же пакетный менеджер, фреймворк и стили; новые UI-библиотеки только с твоего одобрения; доступность (семантика, клавиатура, labels, контраст).
-- **Обязательно:** проверять UI **в реальном браузере** на нужных ширинах, а не только читать код. Инструменты: Playwright MCP (в Codex), Claude in Chrome (в Claude Code), `chrome-devtools` (в Codex сейчас **disabled**).
-- **Дизайн:** Figma MCP подключён в Claude Code, Codex и OpenCode. Penpot MCP требует запущенного локального Penpot. Скиллы `ui-ux-pro-max`, `web-design-guidelines`, `design-fidelity-qa` доступны в Codex.
-- **Проверка перед приёмкой:** `npm run build` + lint/type-check (то, что есть в `package.json`).
+- **Новые проекты:** статика — HTML + SCSS (БЭМ) + vanilla JS + Vite; React — TypeScript + Tailwind CSS + shadcn/ui, shadcn MCP в проекте (`npx shadcn@latest mcp init --client claude`). В существующих проектах — то, что уже используется.
+- **Дизайн:** новый дизайн или редизайн — `frontend-design` → `ui-ux-pro-max` → `apple-design` → `design-taste-frontend`; готовый макет — `design-fidelity-qa` и `figma-design-to-code`.
+- **Обязательно:** проверять UI в реальном браузере (Chrome DevTools MCP или `playwright-cli`) на 1440/1024/768/390, включая состояния hover/focus/disabled/loading/error.
+- **Проверка перед приёмкой:** build + lint/type-check; перед релизом — Core Web Vitals, доступность, SEO (`web-quality-audit`, `seo-audit`).
 
 ### 5.3. Next.js и другие fullstack-приложения
 
-- **Профиль:** `-Profile fullstack`.
-- **Правила:** frontend + API + БД, которые выходят вместе, оформляются **одним** OpenSpec change; изменения контракта API или схемы описываются явно; схема меняется только через инструмент миграций; секреты не читать, не печатать и не коммитить.
+- **Профиль:** `-Profile nextjs` (= frontend + nextjs) или `-Profile fullstack` (= frontend + fullstack) для остальных приложений с API и БД.
+- **Next.js:** App Router, Server Components по умолчанию, явное кэширование, секреты только на сервере, Metadata API для SEO; `next-devtools-mcp` в проектном конфиге для Next.js 16+.
+- **Fullstack:** frontend + API + БД, которые выходят вместе, оформляются **одним** OpenSpec change; контракт API или схемы фиксируется в `design.md` до разделения работы; схема меняется только миграциями; секреты не читать и не коммитить.
 - **Проверка:** тесты **каждого** затронутого слоя: unit, integration, E2E, type-check, build.
-- **Делегирование:** хорошо делится по слоям («worker A — API, worker B — UI»), но контракт сначала фиксирует оркестратор в `design.md`.
 
 ### 5.4. Когда подключать MCP-серверы и тестовые инструменты
 
-| Нужно | Инструмент | Когда |
+| Нужно | Инструмент | Где подключать |
 |---|---|---|
-| смотреть результат в браузере | Playwright MCP / Claude in Chrome | любые UI-изменения |
-| брать макеты | Figma / Penpot MCP | есть дизайн-источник |
-| менять контент WP или Elementor | WordPress / Elementor MCP | только если это часть задачи и сайт локальный |
-| только код | MCP не нужен | большинство задач |
+| смотреть результат в браузере | Chrome DevTools MCP, `playwright-cli` | глобально (без доступа к сайтам) |
+| брать макеты | Figma / Penpot MCP | глобально |
+| менять контент WP или Elementor | Elementor MCP / MCP Adapter | **только проект** (`tools\add-wp-mcp.ps1`) |
+| компоненты shadcn/ui | shadcn MCP | **только проект** |
+| Next.js runtime | `next-devtools-mcp` | **только проект** |
+| Laravel | Laravel Boost MCP | **только проект** (`boost:install`) |
+| только код | MCP не нужен | — |
 
-Подключение делаешь ты: `claude mcp add ...`, `codex mcp add ...`, `opencode mcp add`. Агент по правилам `AGENTS.md` **не** добавляет MCP сам. Каждый подключённый MCP съедает контекст, поэтому держи включёнными только нужные.
+Проектные конфиги: Claude Code — `claude mcp add --scope local` в папке проекта или `.mcp.json`; Codex — `<проект>\.codex\config.toml` (только доверенные проекты); OpenCode — `<проект>\opencode.json`. Агент по правилам `AGENTS.md` **не** добавляет MCP сам. Каждый подключённый MCP съедает контекст, поэтому держи включёнными только нужные.
+
+### 5.5. Laravel и PHP
+
+- **Профиль:** `-Profile laravel` (= frontend + laravel).
+- **Laravel Boost:** если его нет, агент предложит `composer require laravel/boost --dev` и `php artisan boost:install` (гайдлайны, скиллы и MCP для выбранных агентов). MCP Boost остаётся в проектном конфиге.
+- **Правила:** Form Requests, Policies/Gates, Eloquent без N+1, миграция на каждое изменение схемы, очереди для долгих задач; `migrate:fresh`, `db:wipe` и подобное — только локально, на staging/prod только с твоего «да» и после бэкапа.
+- **Проверка:** Pest/PHPUnit, Pint, Larastan/PHPStan, сборка фронтенда.
+
+### 5.6. Проект под ключ
+
+```powershell
+.\init.ps1 -ProjectPath "C:\Workspace\01_Projects\<проект>" -Profile woocommerce -Turnkey
+```
+
+Добавляет в `.ai-sdlc\`: `brief.md` (цели, объём, интеграции, ограничения, фазы), `design-sources.md` (режим дизайна и утверждённые источники), `acceptance.md` (критерии приёмки: функции, вид, производительность, доступность, SEO, безопасность, магазин, браузеры), `deployment.md` (окружения, деплой, бэкапы, откат, чек-лист запуска), `handover.md` (передача клиенту). Пароли в эти файлы не пишутся.
+
+Фазы: бриф → дизайн → разработка (по одному OpenSpec change на фичу) → контент и SEO → QA по `acceptance.md` → запуск по `deployment.md` → передача. Каждая фаза заканчивается твоим «да».
+
+**Промпт для старта:**
+```text
+Fill .ai-sdlc/brief.md with me: ask the questions one block at a time, then propose the stack and the phase plan.
+```
 
 ---
 
@@ -610,10 +650,10 @@ Worker'ы, запущенные с `--detach`, продолжают работа
 cd "C:\Workspace\01_Projects\my-shop"
 git status                                   # чисто? если нет — закоммить
 cd "C:\Workspace\01_Projects\.assets-and-templates\ai-sdlc"
-.\init.ps1 -ProjectPath "C:\Workspace\01_Projects\my-shop" -Profile wordpress
+.\init.ps1 -ProjectPath "C:\Workspace\01_Projects\my-shop" -Profile woocommerce
 cd "C:\Workspace\01_Projects\my-shop"
 git diff -- AGENTS.md CLAUDE.md              # если были [warn] — проверь блок
-codex                                        # Codex видит wp-/woo-скиллы
+claude                                       # или codex: оба видят wp-/woo-скиллы
 ```
 
 **Промпт 1 (настройка):**
@@ -759,7 +799,7 @@ Commit the fix with a message describing the bug and the regression test.
 
 ### 7.3. PATH: Python / Git Bash
 
-- `python3` в Git Bash и PowerShell сейчас указывает на `C:\Users\Ivan\AppData\Local\Microsoft\WindowsApps\python3.exe`. Должен указывать на `C:\Users\Ivan\AppData\Local\Python\bin\python3.exe`.
+- `python3` должен указывать на `C:\Users\Ivan\AppData\Local\Python\bin\python3.exe`, а не на `...\Microsoft\WindowsApps\python3.exe` (на этом ПК исправлено, проверено 24.11.2026).
 - `bash` в PowerShell — это `C:\WINDOWS\system32\bash.exe` (WSL). Git Bash нужно вызывать по полному пути `C:\Program Files\Git\bin\bash.exe`.
 - Проверка:
 ```powershell
@@ -790,7 +830,8 @@ opencode mcp list
 ```
 - `Needs authentication`: в Claude Code выполни `/mcp` и авторизуйся.
 - `Failed to connect`: проверь, запущен ли локальный сервис. Penpot, Elementor на `localhost` и WordPress Studio работают только при запущенном приложении или локальном сайте.
-- Сейчас на ПК: `plugin:github` в Claude Code **не подключается** (HTTP 400, неверный заголовок авторизации); `chrome-devtools` в Codex выключен.
+- Сейчас на ПК (24.11.2026): `plugin:github` в Claude Code **не подключается** (HTTP 400, неверный заголовок авторизации); `chrome-devtools` в Codex выключен, в Claude Code подключён через плагин. MCP сайтов есть только в проектных конфигах (city-pro-new — Claude Code и OpenCode, audio-atelier — Codex).
+- MCP проекта не виден в Codex: проект должен быть доверенным. В OpenCode `opencode mcp list` может писать «No MCP servers configured» — смотри `opencode debug config`.
 - Работа без MCP возможна: агент будет работать только с кодом. Проверку в браузере сделай вручную.
 
 ### 7.6. Смена модели или оркестратора
@@ -803,7 +844,7 @@ opencode mcp list
 
 ### 7.7. Безопасное обновление центральной инфраструктуры и проектов
 
-**Центральная папка** (`...\ai-sdlc`) — это шаблон. Правь `templates\*` и `profiles\*` здесь. Папка не в Git, поэтому перед правками сделай копию: `Copy-Item -Recurse ai-sdlc ai-sdlc.bak`.
+**Центральная папка** (`...\ai-sdlc`) — это шаблон. Правь `templates\*` и `profiles\*` здесь. Папка под Git: перед правками проверь `git status`, после — `git diff` и коммит.
 
 **Существующие проекты автоматически не обновляются** (это сделано намеренно). Чтобы перенести новую версию:
 
@@ -832,7 +873,9 @@ opencode mcp list
 ```powershell
 cd "C:\Workspace\01_Projects\.assets-and-templates\ai-sdlc"
 .\init.ps1 -ProjectPath "C:\abs\path\project"                       # общий
-.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile wordpress    # frontend | fullstack
+.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile wordpress    # woocommerce | frontend | nextjs | fullstack | laravel
+.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile woocommerce -Turnkey   # под ключ
+.\tools\add-wp-mcp.ps1 -SitePath "C:\Users\Ivan\Local Sites\<сайт>" -Clients claude,codex,opencode   # MCP сайта в проект
 cd "C:\abs\path\project"; claude     # или codex
 ```
 Промпт: `Run the setup in .ai-sdlc/profile.md and fill .ai-sdlc/project-context.md.`
@@ -884,15 +927,17 @@ openspec update            обновить скиллы в проекте
 
 ---
 
-### Состояние проверки (11.11.2026)
+### Состояние проверки (11.11.2026, обновлено 24.11.2026)
 
 | Что | Статус |
 |---|---|
 | `init.ps1`: новый проект, существующий с `AGENTS.md`/`CLAUDE.md`, существующий `openspec/`, повторный запуск, блокировка смены профиля | ✅ проверено на временных папках |
 | `init.ps1`: путь — отклоняет саму папку `ai-sdlc` и её подпапки, допускает соседние вроде `ai-sdlc-demo` (регрессия: копия шаблона во временной папке + соседняя папка, запуск на каждой) | ✅ проверено |
 | OpenSpec 1.17.0, профиль custom + verify, имена команд `/opsx:*`, `$openspec-*`, `/opsx-*` | ✅ проверено |
-| Porch `--list-agents`, `delegate list` через Git Bash | ✅ работает **только** с исправленным PATH (п. 0.1) |
+| Porch `--list-agents`, `delegate list` через Git Bash | ✅ работает (PATH исправлен, проверено 24.11.2026) |
 | Делегирование `opencode-go-glm-5.3-flash` | ✅ есть успешный прошлый запуск |
 | Официальный DeepSeek через `OPENCODE_MODEL` | ⚠ не проверено (платный вызов) |
-| WordPress-скиллы в Claude Code | ⚠ не подключены (есть только в Codex) |
+| WordPress-, дизайн- и QA-скиллы в Claude Code | ✅ подключены ссылками (24.11.2026) |
+| Все 6 профилей (сборка из частей, подстановка пути), `-Turnkey`, проверка скиллов, повторный запуск, отказ при смене профиля, сохранение существующих `AGENTS.md`/`CLAUDE.md` | ✅ 59 проверок на временных проектах (24.11.2026) |
+| `tools\add-wp-mcp.ps1`: проверка сервера на работающем сайте, `-WhatIf`, пропуск существующих записей, отказ на неизвестном сервере/клиенте/не-LocalWP папке; генерация TOML (tomllib) и слияние `opencode.json` | ✅ проверено 24.11.2026 (city-pro-new, audio-atelier, копии конфигов) |
 | GitHub MCP в Claude Code | ❌ не подключается |

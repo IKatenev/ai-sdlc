@@ -7,7 +7,9 @@ If the profile exists, follow its Setup checklist; the tasks below complement it
 
 **Project goal:** [What we are building and for whom]
 
-**Project type:** [WordPress / WooCommerce / Frontend / Fullstack / Other]
+**Project type:** [WordPress / WooCommerce / Frontend (static, React) / Next.js / Laravel or PHP / Fullstack / Other]
+
+**Scale:** [small fixes / features / turnkey site or app]
 
 **Required technologies:** [Already decided technologies, or "recommend"]
 
@@ -22,9 +24,10 @@ If the profile exists, follow its Setup checklist; the tasks below complement it
 ### Your tasks
 
 1. Inspect the project: actual architecture, technologies, dependencies, conventions, existing docs and OpenSpec specs/changes. Preserve all existing documentation and OpenSpec data.
-2. If this is a new or empty project, recommend a technology stack. Do not install anything until I approve.
-3. Find relevant installed skills in `~/.claude/skills` and `~/.agents/skills` (WordPress, WooCommerce, frontend, design, development). Note which ones Claude Code cannot see directly.
-4. Inspect configured MCP servers (`claude mcp list`) and recommend only those relevant to this project. Check that Porch runs: `"$HOME/.agents/skills/pragmatic-orchestration/scripts/porch" --list-agents` (no model calls).
+2. If this is a new or empty project, recommend a technology stack following the stack defaults in `AGENTS.md`. Do not install anything until I approve.
+3. Find relevant installed skills in `~/.claude/skills` and `~/.agents/skills` (WordPress, WooCommerce, frontend, design, quality, development). Note which ones Claude Code cannot see (only in `~/.agents/skills`).
+4. Inspect configured MCP servers (`claude mcp list`, `codex mcp list` and `opencode debug config` in this folder). Recommend only those relevant to this project, in project configs only; flag any site-specific server found in a global config. Check that Porch runs: `"$HOME/.agents/skills/pragmatic-orchestration/scripts/porch" --list-agents` (no model calls).
+4a. Turnkey projects: if `.ai-sdlc/brief.md` exists, list which brief fields are still unknown and ask me about them.
 5. Identify existing test, lint, build and browser QA tools.
 6. Fill `.ai-sdlc/project-context.md` with verified facts only ("unknown" if unsure). Put my orchestrator and worker model preferences and the constraints above in its Constraints line.
 7. Propose (do not write) project-specific instructions for `AGENTS.md` or `openspec/config.yaml` only if they would materially improve development.

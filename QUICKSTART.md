@@ -16,8 +16,11 @@
 ```powershell
 git -C "C:\abs\path\project" status    # существующий: закоммить изменения; новый: git init
 cd "C:\Workspace\01_Projects\.assets-and-templates\ai-sdlc"
-.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile wordpress   # frontend | fullstack | без -Profile
+.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile wordpress   # woocommerce | frontend | nextjs | fullstack | laravel | без -Profile
+.\init.ps1 -ProjectPath "C:\abs\path\project" -Profile woocommerce -Turnkey   # сайт под ключ: + brief, design-sources, acceptance, deployment, handover
 ```
+- Профили собираются из частей: `woocommerce` = wordpress + woocommerce, `nextjs` = frontend + nextjs, `fullstack` = frontend + fullstack, `laravel` = frontend + laravel.
+- `[warn] skills not found` — на ПК нет скиллов, на которые опирается профиль. Работа идёт и без них; что поставить — в [SKILLS.md](SKILLS.md).
 - Путь только абсолютный, повторный запуск безопасен. Если интеграции OpenSpec не хватает, `openspec init` может удалить или заменить устаревшие файлы интеграции (старые команды и скиллы). Поэтому сначала коммит, потом `git status`.
 - В существующие `AGENTS.md`/`CLAUDE.md` дописывается блок (`[warn]`), проверь через `git diff`.
 - Смена профиля: удали `.ai-sdlc\profile.md` и запусти скрипт с новым `-Profile`.
@@ -26,7 +29,11 @@ cd "C:\Workspace\01_Projects\.assets-and-templates\ai-sdlc"
 ```text
 Run the setup in .ai-sdlc/profile.md and fill .ai-sdlc/project-context.md. Verified facts only.
 ```
-Проверь `project-context.md` и закоммить. MCP-серверы агент только рекомендует, подключаешь их ты.
+Проверь `project-context.md` и закоммить. MCP-серверы агент только рекомендует, подключаешь их ты, и только в проектные конфиги (не глобально). Сайт WordPress в LocalWP:
+```powershell
+.\tools\add-wp-mcp.ps1 -SitePath "C:\Users\Ivan\Local Sites\<сайт>" -Clients claude,codex,opencode
+```
+Проект под ключ: **Промпт:** `Fill .ai-sdlc/brief.md with me: ask the questions one block at a time.` Дальше фазы из `brief.md`, каждая заканчивается твоим «да».
 
 ## 3. Ежедневная работа
 
@@ -44,7 +51,7 @@ Run the setup in .ai-sdlc/profile.md and fill .ai-sdlc/project-context.md. Verif
 ## 4. Делегирование через Porch
 
 > ⚠ Worker пишет прямо в репозиторий без подтверждений. Перед запуском `git status` должен быть чистым.
-> ⚠ Проверь `opencode mcp list`: worker получает и глобальные MCP-серверы. Отключи те, что не относятся к проекту (особенно с правом записи в чужие сайты).
+> ⚠ Worker получает глобальный конфиг OpenCode и `opencode.json` проекта. MCP сайтов держи только в проектных конфигах; итоговый набор проверяй командой `opencode debug config` (`opencode mcp list` в v2.2.7 показывает «No MCP servers configured» даже при настроенных серверах).
 ```text
 Use pragmatic-orchestration to delegate OpenSpec change "<имя>" to opencode-go-glm-5.3-flash
 with --detach. Write a self-contained brief. Then review the diff, run checks and /opsx:verify before accepting.
@@ -86,7 +93,7 @@ and get a read-only Porch review of the diff from opencode-go-kimi-k3.
 Continue OpenSpec change "<имя>". Read proposal and tasks, check git status/diff and
 `porch delegate list --all`, tell me what is done and what remains, then wait.
 ```
-⚠ WordPress- и WooCommerce-скиллы (`wp-*`, `woo-*`) видит только **Codex**.
+Скиллы видят оба оркестратора: Claude Code (`~\.claude\skills`) и Codex (`~\.agents\skills`). Если что-то поставлено только в `~\.agents\skills`, запусти `tools\sync-agent-skills.ps1` (см. [SKILLS.md](SKILLS.md)).
 
 ## 8. Если что-то сломалось
 
@@ -97,5 +104,7 @@ Continue OpenSpec change "<имя>". Read proposal and tasks, check git status/d
 | Нет `/opsx:*` или `$openspec-*` / OpenSpec обновился | снова запусти `init.ps1` / `openspec update` в проекте |
 | `init.ps1`: профиль не `custom` | `openspec config profile` |
 | Модель недоступна или кончился лимит | другой `-a opencode-go-...` или `OPENCODE_MODEL=...`; ключи: `opencode auth list` |
-| MCP не работает | `claude mcp list` / `codex mcp list`; `/mcp` для авторизации; запусти локальный сервис |
+| MCP не работает | `claude mcp list` / `codex mcp list` / `opencode debug config` в папке проекта; `/mcp` для авторизации; запусти локальный сервис или сайт в LocalWP |
+| MCP проекта не виден в Codex | проект должен быть доверенным: открой `codex` в папке проекта и подтверди trust |
+| Скилла нет в Claude Code | `tools\sync-agent-skills.ps1`; если он есть и в проекте, и в `~\.claude\skills`, побеждает личный |
 | Обновил шаблоны в `ai-sdlc` | удали в проекте блок `ai-sdlc:begin…end` и снова запусти `init.ps1` |

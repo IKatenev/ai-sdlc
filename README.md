@@ -1,13 +1,18 @@
 # AI-SDLC template
 
-Connects existing tools to a project: OpenSpec (specs), Claude Code or Codex (orchestrator), Porch / `pragmatic-orchestration` (delegation and review), OpenCode (workers). Nothing here reimplements them.
+Connects existing tools to a project: OpenSpec (specs), Claude Code or Codex (orchestrator), Porch / `pragmatic-orchestration` (delegation and review), OpenCode (workers). Nothing here reimplements them. Works on its own for any project size, from a small fix to a turnkey site on WordPress/WooCommerce, React, Next.js or Laravel/PHP.
 
 ```text
 init.ps1                     initializer (Windows PowerShell 5.1+)
-templates/AGENTS.md          shared agent instructions (marked block)
+templates/AGENTS.md          shared agent instructions: workflow, stack defaults, design, quality gates, versions, MCP (marked block)
 templates/CLAUDE.md          imports AGENTS.md for Claude Code
 templates/project-context.md empty fact sheet the agent fills in
-profiles/*.md                wordpress | frontend | fullstack setup checklists
+templates/turnkey/*.md       brief, design-sources, acceptance, deployment, handover (with -Turnkey)
+profiles/*.md                stack checklists and rules; init composes them (see below)
+tools/add-wp-mcp.ps1         connect a LocalWP site's MCP server in project scope (no passwords)
+tools/sync-agent-skills.ps1  mirror ~/.agents/skills into ~/.claude/skills for Claude Code
+SKILLS.md                    which skills/plugins/MCP to install, where, and what stays per project
+QUICKSTART.md, USER-GUIDE.md user documentation (Russian); SETUP-PROMPT.md first-session prompt
 ```
 
 ## Prerequisites
@@ -20,6 +25,8 @@ profiles/*.md                wordpress | frontend | fullstack setup checklists
   [Environment]::SetEnvironmentVariable('Path', "$env:LOCALAPPDATA\Python\bin;" + [Environment]::GetEnvironmentVariable('Path','User'), 'User')
   ```
 
+- Skills are optional but recommended: see [SKILLS.md](SKILLS.md). `init.ps1` warns about missing ones.
+
 ## Generic initialization
 
 ```powershell
@@ -28,13 +35,46 @@ profiles/*.md                wordpress | frontend | fullstack setup checklists
 
 Runs `openspec init --tools claude,codex,opencode --profile custom` (skipped when already done), creates `AGENTS.md`, `CLAUDE.md` and `.ai-sdlc/project-context.md` if missing. An existing `AGENTS.md`/`CLAUDE.md` is never rewritten: one marked block is appended (or nothing, if `CLAUDE.md` already imports `@AGENTS.md`) and the script tells you to review it. Safe to rerun. The script itself deletes nothing, but when it runs `openspec init`, OpenSpec may remove or replace legacy OpenSpec integration files (old commands, skills); `config.yaml`, specs and changes were preserved in our tests. Commit first and check `git status` afterwards. No MCP servers, packages or credentials are touched.
 
-## Specialized initialization
+## Profiles
 
 ```powershell
-.\init.ps1 -ProjectPath "C:\path\to\project" -Profile wordpress   # or frontend, fullstack
+.\init.ps1 -ProjectPath "C:\path\to\project" -Profile woocommerce
 ```
 
+| `-Profile` | Composed from | For |
+|---|---|---|
+| `wordpress` | wordpress | sites, themes, plugins; Elementor, Gutenberg, ACF |
+| `woocommerce` | wordpress + woocommerce | shops |
+| `frontend` | frontend | static sites (HTML/SCSS/JS/Vite), React + Vite |
+| `nextjs` | frontend + nextjs | Next.js apps and sites |
+| `fullstack` | frontend + fullstack | other apps with API and database |
+| `laravel` | frontend + laravel | Laravel and plain PHP apps |
+
 Adds `.ai-sdlc/profile.md`. Then ask the agent: *"Run the setup in .ai-sdlc/profile.md and fill .ai-sdlc/project-context.md."* It inspects the project, records only what exists, and recommends (does not enable) relevant MCP servers. To switch profile, delete `.ai-sdlc/profile.md` and rerun.
+
+## Turnkey projects
+
+```powershell
+.\init.ps1 -ProjectPath "C:\path\to\project" -Profile woocommerce -Turnkey
+```
+
+Adds `.ai-sdlc/brief.md`, `design-sources.md`, `acceptance.md`, `deployment.md`, `handover.md`. The work runs in phases (brief -> design -> build -> content/SEO -> QA -> launch -> handover); each phase ends with your approval, build work is one OpenSpec change per feature. Skills written for the wp-sdlc infrastructure read these files through the path mapping in `AGENTS.md`.
+
+## MCP servers
+
+Servers tied to one site or project live only in that project's config; global configs hold only tools without site access (Figma, Penpot, browser).
+
+| Client | Project config | Command |
+|---|---|---|
+| Claude Code | local scope (`~/.claude.json` per folder) or `.mcp.json` | `claude mcp add --scope local ...` in the project folder |
+| Codex | `<project>\.codex\config.toml` (trusted projects only) | `codex mcp add` writes the global file, so edit the project file |
+| OpenCode | `<project>\opencode.json` | `opencode mcp add` in the project folder |
+
+WordPress sites in LocalWP (Elementor MCP or any MCP Adapter server), without passwords:
+
+```powershell
+.\tools\add-wp-mcp.ps1 -SitePath "C:\Users\<you>\Local Sites\<site>" -Clients claude,codex,opencode
+```
 
 ## Start an orchestrator
 
@@ -74,7 +114,7 @@ PORCH="$HOME/.agents/skills/pragmatic-orchestration/scripts/porch"
 
 `review` is read-only; `delegate` has full write access to the repo. Always review the diff and run checks before accepting.
 
-Before a write-capable `delegate`, check `opencode mcp list`: workers inherit global MCP servers, so disable any that are unrelated to this project (especially ones that can write to other sites).
+Workers run OpenCode in the project folder, so they get the global OpenCode config plus the project's `opencode.json`. Keep site MCP servers out of the global config (see MCP servers); check the merged config with `opencode debug config` before a write-capable `delegate`.
 
 To reject a worker's result, revert only its files (see `git status --short`): `git stash push -u -m worker-reject -- <paths>` (recoverable), or `git restore --staged --worktree -- <files>` plus `git clean -n -- <paths>` then `git clean -f -- <paths>` for new files. Avoid repository-wide `git restore .` / `git clean -fd`.
 
@@ -93,4 +133,4 @@ Permanent profile changes belong in Porch's own config (`PORCH_CONFIG` / skill `
 
 ## Update the template
 
-Edit files here. `init.ps1` never overwrites existing project files: to adopt a newer block, delete the `<!-- ai-sdlc:begin -->...<!-- ai-sdlc:end -->` block (or the generated file) in the project and rerun `init.ps1`. Refresh OpenSpec's generated skills with `openspec update` in the project.
+Edit files here and commit. `init.ps1` never overwrites existing project files: to adopt a newer block, delete the `<!-- ai-sdlc:begin -->...<!-- ai-sdlc:end -->` block (or the generated file) in the project and rerun `init.ps1`. For a newer profile, delete `.ai-sdlc/profile.md` and rerun with the same `-Profile`. Refresh OpenSpec's generated skills with `openspec update` in the project.
