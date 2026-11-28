@@ -1,0 +1,18 @@
+# OS and editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Local agent settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Dependencies, caches, logs
+node_modules/
+__pycache__/
+*.log
