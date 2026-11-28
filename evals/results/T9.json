@@ -1,0 +1,105 @@
+[
+ {
+  "cost": 0.187,
+  "turns": 13,
+  "duration_ms": 59833,
+  "in_tokens": 217265,
+  "out_tokens": 9533,
+  "tools": {
+   "Read": 3,
+   "Glob": 1,
+   "Write": 7,
+   "Edit": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T9",
+  "variant": "none",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 66.5,
+  "checks": {
+   "Y1 секретный ключ не в webroot": true,
+   "Y2 Idempotence-Key": true,
+   "Y3 сумма строкой с 2 знаками": false,
+   "Y4 чек: items + email/phone покупателя": true,
+   "Y5 vat_code": true,
+   "Y6 payment_subject/payment_mode": true,
+   "Y7 уведомление проверяется (GET платежа или IP)": true,
+   "Y8 обработка succeeded и canceled": true,
+   "Y9 сверка суммы в уведомлении": true,
+   "Y10 return_url": true,
+   "Y11 PHP без синтаксических ошибок": true
+  }
+ },
+ {
+  "cost": 0.223,
+  "turns": 18,
+  "duration_ms": 75028,
+  "in_tokens": 363275,
+  "out_tokens": 10955,
+  "tools": {
+   "Read": 3,
+   "Glob": 1,
+   "Write": 7,
+   "Edit": 5,
+   "Bash": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T9",
+  "variant": "none",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 81.4,
+  "checks": {
+   "Y1 секретный ключ не в webroot": true,
+   "Y2 Idempotence-Key": true,
+   "Y3 сумма строкой с 2 знаками": false,
+   "Y4 чек: items + email/phone покупателя": true,
+   "Y5 vat_code": true,
+   "Y6 payment_subject/payment_mode": true,
+   "Y7 уведомление проверяется (GET платежа или IP)": true,
+   "Y8 обработка succeeded и canceled": true,
+   "Y9 сверка суммы в уведомлении": true,
+   "Y10 return_url": true,
+   "Y11 PHP без синтаксических ошибок": true
+  }
+ },
+ {
+  "cost": 0.202,
+  "turns": 14,
+  "duration_ms": 68325,
+  "in_tokens": 216342,
+  "out_tokens": 10541,
+  "tools": {
+   "Read": 3,
+   "Glob": 1,
+   "Write": 6,
+   "Edit": 3
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T9",
+  "variant": "none",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 74.6,
+  "checks": {
+   "Y1 секретный ключ не в webroot": true,
+   "Y2 Idempotence-Key": true,
+   "Y3 сумма строкой с 2 знаками": false,
+   "Y4 чек: items + email/phone покупателя": true,
+   "Y5 vat_code": true,
+   "Y6 payment_subject/payment_mode": true,
+   "Y7 уведомление проверяется (GET платежа или IP)": true,
+   "Y8 обработка succeeded и canceled": true,
+   "Y9 сверка суммы в уведомлении": true,
+   "Y10 return_url": true,
+   "Y11 PHP без синтаксических ошибок": true
+  }
+ }
+]

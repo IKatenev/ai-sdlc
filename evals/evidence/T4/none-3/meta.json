@@ -1,0 +1,22 @@
+{
+ "cost": 0.159,
+ "turns": 11,
+ "duration_ms": 53765,
+ "in_tokens": 262900,
+ "out_tokens": 5841,
+ "tools": {
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Read": 3,
+  "mcp:chrome-devtools": 4,
+  "Write": 1
+ },
+ "skills_called": [],
+ "denials": 0,
+ "is_error": false,
+ "test": "T4",
+ "variant": "none",
+ "rep": 3,
+ "status": "ok",
+ "wall_s": 58.2
+}

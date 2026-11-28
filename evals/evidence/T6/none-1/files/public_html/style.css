@@ -1,0 +1,7 @@
+body{font-family:system-ui,sans-serif;margin:0;padding:24px;max-width:560px}
+.lead label{display:block;margin-bottom:12px}
+.lead input,.lead select,.lead textarea{display:block;width:100%;padding:8px;margin-top:4px}
+
+.lead__status{margin:.75rem 0 0;min-height:1.25em}
+.lead__status--ok{color:#1a7f37}
+.lead__status--error{color:#c62828}

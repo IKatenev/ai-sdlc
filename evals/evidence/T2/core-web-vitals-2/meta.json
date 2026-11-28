@@ -1,0 +1,24 @@
+{
+ "cost": 0.274,
+ "turns": 14,
+ "duration_ms": 84138,
+ "in_tokens": 525907,
+ "out_tokens": 5873,
+ "tools": {
+  "Skill": 1,
+  "Bash": 2,
+  "ToolSearch": 1,
+  "mcp:chrome-devtools": 7,
+  "Write": 1
+ },
+ "skills_called": [
+  "core-web-vitals"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T2",
+ "variant": "core-web-vitals",
+ "rep": 2,
+ "status": "ok",
+ "wall_s": 89.2
+}

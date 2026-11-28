@@ -1,0 +1,24 @@
+{
+ "cost": 0.284,
+ "turns": 11,
+ "duration_ms": 87112,
+ "in_tokens": 223958,
+ "out_tokens": 11351,
+ "tools": {
+  "Skill": 1,
+  "Glob": 1,
+  "Read": 5,
+  "Bash": 1,
+  "Write": 1
+ },
+ "skills_called": [
+  "seo-audit"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T5",
+ "variant": "seo-audit",
+ "rep": 3,
+ "status": "ok",
+ "wall_s": 91.1
+}

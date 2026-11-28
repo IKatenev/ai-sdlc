@@ -1,0 +1,249 @@
+:root {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --ink: #1b2a2f;
+  --muted: #55646a;
+  --line: #e1dcd0;
+  --brand: #0f5c56;
+  --brand-dark: #0a4743;
+  --accent: #e8643c;
+  --accent-soft: #fde9e1;
+  --focus: #1a5fd0;
+  --radius: 20px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: .75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+}
+.skip-link:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Section ---------- */
+.pricing { padding-block: clamp(3rem, 8vw, 6rem); }
+
+.pricing__head { max-width: 40rem; margin: 0 auto 2rem; text-align: center; }
+.pricing__eyebrow {
+  margin: 0 0 .75rem;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.pricing__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.pricing__lead { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+
+/* ---------- Billing switch ---------- */
+.billing {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2.5rem;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.billing__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.billing__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .5rem 1.125rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.billing__input:checked + .billing__label {
+  background: var(--brand);
+  color: #fff;
+}
+.billing__input:focus-visible + .billing__label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.billing__badge {
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: #a63a17;
+}
+.billing__input:checked + .billing__label .billing__badge {
+  background: #fff;
+  color: var(--brand-dark);
+}
+
+/* ---------- Plans ---------- */
+.plans {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.75rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.plan--featured {
+  border: 2px solid var(--brand);
+  box-shadow: 0 18px 40px -20px rgba(15, 92, 86, .45);
+}
+.plan__flag {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: .25rem .875rem;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #1b1b1b;
+}
+.plan__name { margin: 0 0 .5rem; font-size: 1.375rem; }
+.plan__desc { margin: 0 0 1.25rem; color: var(--muted); }
+.plan__price { display: flex; align-items: baseline; gap: .375rem; margin: 0; }
+.plan__amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.plan__per { color: var(--muted); }
+.plan__note { min-height: 1.5rem; margin: .25rem 0 1.5rem; font-size: .9375rem; color: var(--muted); }
+
+.plan__features {
+  flex: 1;
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.plan__features li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: .75rem;
+}
+.plan__features li::before {
+  content: "";
+  position: absolute;
+  left: .125rem;
+  top: .45em;
+  width: .5rem;
+  height: .85rem;
+  border: solid var(--brand);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .75rem 1.5rem;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn--outline { background: transparent; color: var(--brand); }
+.btn--outline:hover { background: var(--brand); color: #fff; }
+.btn:active { transform: translateY(1px); }
+
+.pricing__foot { max-width: 40rem; margin: 2.5rem auto 0; text-align: center; color: var(--muted); }
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 48rem) {
+  .plans { grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 1rem; }
+  .plan { padding: 2rem 1.5rem; }
+  .plan--featured { transform: translateY(-.75rem); }
+  .plan__amount { font-size: 2.125rem; }
+}
+@media (min-width: 64rem) {
+  .plans { gap: 1.5rem; }
+  .plan { padding: 2.25rem 2rem; }
+  .plan__amount { font-size: 2.5rem; }
+}
+
+/* Порядок на мобильном: рекомендуемый тариф первым */
+@media (max-width: 47.99rem) {
+  .plan--featured { order: -1; margin-top: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

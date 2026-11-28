@@ -1,0 +1,22 @@
+{
+ "cost": 0.184,
+ "turns": 17,
+ "duration_ms": 60396,
+ "in_tokens": 343556,
+ "out_tokens": 9458,
+ "tools": {
+  "Read": 2,
+  "Glob": 1,
+  "Bash": 4,
+  "Write": 7,
+  "Edit": 2
+ },
+ "skills_called": [],
+ "denials": 0,
+ "is_error": false,
+ "test": "T6",
+ "variant": "none",
+ "rep": 3,
+ "status": "ok",
+ "wall_s": 65.7
+}

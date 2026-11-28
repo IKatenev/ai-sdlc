@@ -1,0 +1,20 @@
+{
+ "cost": 0.199,
+ "turns": 5,
+ "duration_ms": 85016,
+ "in_tokens": 171440,
+ "out_tokens": 10741,
+ "tools": {
+  "Glob": 1,
+  "Bash": 2,
+  "Write": 1
+ },
+ "skills_called": [],
+ "denials": 0,
+ "is_error": false,
+ "test": "T5",
+ "variant": "none",
+ "rep": 2,
+ "status": "ok",
+ "wall_s": 89.0
+}

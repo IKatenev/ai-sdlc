@@ -1,0 +1,26 @@
+{
+ "cost": 0.301,
+ "turns": 16,
+ "duration_ms": 108352,
+ "in_tokens": 431022,
+ "out_tokens": 7497,
+ "tools": {
+  "Skill": 1,
+  "Glob": 1,
+  "Read": 4,
+  "ToolSearch": 1,
+  "Bash": 1,
+  "mcp:chrome-devtools": 5,
+  "Write": 1
+ },
+ "skills_called": [
+  "performance"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T2",
+ "variant": "performance",
+ "rep": 1,
+ "status": "ok",
+ "wall_s": 112.9
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы — Speakly, онлайн-школа английского</title>
+  <meta name="description" content="Три тарифа онлайн-школы английского Speakly: Старт, Регулярный и Интенсив. Оплата помесячно или за год со скидкой 20%.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="pricing__inner">
+        <header class="pricing__head">
+          <h2 id="pricing-title" class="pricing__title">Выберите, сколько занятий в неделю вам по силам</h2>
+          <p class="pricing__lead">Занятия по видеосвязи в удобное время, а между ними практика в приложении. Тариф можно сменить после любого месяца.</p>
+
+          <fieldset class="period">
+            <legend class="visually-hidden">Период оплаты</legend>
+            <div class="period__track">
+              <input class="period__input" type="radio" name="period" id="period-month" value="month" checked>
+              <label class="period__label" for="period-month">Помесячно</label>
+              <input class="period__input" type="radio" name="period" id="period-year" value="year">
+              <label class="period__label" for="period-year">За год <span class="period__badge">−20%</span></label>
+              <span class="period__thumb" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+        </header>
+
+        <div class="plans">
+          <article class="plan" aria-labelledby="plan-start">
+            <h3 class="plan__name" id="plan-start">Старт</h3>
+            <p class="plan__for">Чтобы вернуться к английскому без нагрузки</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-month="1990" data-year="1592">1 990</span>
+              <span class="plan__currency">₽</span>
+              <span class="plan__period" data-month-text="в месяц" data-year-text="в месяц">в месяц</span>
+            </p>
+            <p class="plan__note" data-month="Оплата раз в месяц" data-year="19 104 ₽ за год вместо 23 880 ₽">Оплата раз в месяц</p>
+            <ul class="plan__features">
+              <li>1 занятие в неделю, 4 в месяц</li>
+              <li>Группа до 6 человек</li>
+              <li>Приложение с упражнениями на 10 минут</li>
+              <li>Запись каждого занятия</li>
+            </ul>
+            <a class="btn" href="#enroll" aria-label="Записаться на тариф «Старт»">Записаться</a>
+          </article>
+
+          <article class="plan plan--featured" aria-labelledby="plan-regular">
+            <p class="plan__flag">Рекомендуем</p>
+            <h3 class="plan__name" id="plan-regular">Регулярный</h3>
+            <p class="plan__for">Заметный прогресс за 3–4 месяца при учёбе по дороге на работу</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-month="3490" data-year="2792">3 490</span>
+              <span class="plan__currency">₽</span>
+              <span class="plan__period">в месяц</span>
+            </p>
+            <p class="plan__note" data-month="Оплата раз в месяц" data-year="33 504 ₽ за год вместо 41 880 ₽">Оплата раз в месяц</p>
+            <ul class="plan__features">
+              <li>2 занятия в неделю, 8 в месяц</li>
+              <li>Группа до 6 человек</li>
+              <li>Всё из тарифа «Старт»</li>
+              <li>Разговорный клуб раз в неделю</li>
+              <li>Проверка домашних заданий преподавателем</li>
+            </ul>
+            <a class="btn btn--light" href="#enroll" aria-label="Записаться на тариф «Регулярный»">Записаться</a>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-intensive">
+            <h3 class="plan__name" id="plan-intensive">Интенсив</h3>
+            <p class="plan__for">К собеседованию, переезду или экзамену</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-month="5990" data-year="4792">5 990</span>
+              <span class="plan__currency">₽</span>
+              <span class="plan__period">в месяц</span>
+            </p>
+            <p class="plan__note" data-month="Оплата раз в месяц" data-year="57 504 ₽ за год вместо 71 880 ₽">Оплата раз в месяц</p>
+            <ul class="plan__features">
+              <li>4 занятия в неделю, 16 в месяц</li>
+              <li>Мини-группа до 3 человек</li>
+              <li>Всё из тарифа «Регулярный»</li>
+              <li>Индивидуальный план и личный куратор</li>
+              <li>Ответ куратора в чате в течение дня</li>
+            </ul>
+            <a class="btn" href="#enroll" aria-label="Записаться на тариф «Интенсив»">Записаться</a>
+          </article>
+        </div>
+
+        <p class="pricing__foot">Не уверены в выборе? Первое занятие пробное, и тариф подберёт куратор.</p>
+        <div class="visually-hidden" role="status" aria-live="polite" id="period-status"></div>
+      </div>
+    </section>
+
+    <section class="enroll" id="enroll" tabindex="-1" aria-label="Запись на занятия">
+      <p>Здесь будет форма записи.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы — Speakly, онлайн-школа английского</title>
+  <meta name="description" content="Тарифы онлайн-школы английского Speakly: Старт, Регулярный и Интенсив. Оплата помесячно или за год со скидкой 20%.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#pricing">К тарифам</a>
+
+  <main>
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="pricing__head">
+          <p class="pricing__eyebrow">Тарифы</p>
+          <h2 class="pricing__title" id="pricing-title">Выберите ритм, который подходит вашей жизни</h2>
+          <p class="pricing__lead">Занятия с телефона, в удобное время. Первое занятие бесплатно, отменить можно в любой момент.</p>
+        </header>
+
+        <fieldset class="billing" id="billing">
+          <legend class="visually-hidden">Период оплаты</legend>
+          <div class="billing__track">
+            <input class="billing__input" type="radio" name="billing" id="billing-month" value="month" checked>
+            <label class="billing__label" for="billing-month">Помесячно</label>
+
+            <input class="billing__input" type="radio" name="billing" id="billing-year" value="year">
+            <label class="billing__label" for="billing-year">За год <span class="billing__badge">−20%</span></label>
+          </div>
+        </fieldset>
+
+        <ul class="plans" role="list">
+          <li class="plan" data-month="1990">
+            <article class="plan__card" aria-labelledby="plan-start">
+              <h3 class="plan__name" id="plan-start">Старт</h3>
+              <p class="plan__for">Чтобы начать и войти в привычку</p>
+
+              <p class="plan__price">
+                <span class="plan__amount" data-price>1&nbsp;990&nbsp;₽</span>
+                <span class="plan__period">в месяц</span>
+              </p>
+              <p class="plan__note" data-note>Оплата каждый месяц</p>
+
+              <ul class="plan__features" role="list">
+                <li>4 занятия в месяц по 50 минут</li>
+                <li>Группа до 8 человек</li>
+                <li>Мобильное приложение с уроками</li>
+                <li>Словарь и тренажёр слов</li>
+                <li class="is-off"><span class="visually-hidden">Не входит: </span>Индивидуальные занятия</li>
+                <li class="is-off"><span class="visually-hidden">Не входит: </span>Личный куратор</li>
+              </ul>
+
+              <a class="btn btn--outline" href="#signup" data-plan="Старт">Записаться на «Старт»</a>
+            </article>
+          </li>
+
+          <li class="plan plan--featured" data-month="3490">
+            <article class="plan__card" aria-labelledby="plan-regular">
+              <p class="plan__ribbon">Рекомендуем</p>
+              <h3 class="plan__name" id="plan-regular">Регулярный</h3>
+              <p class="plan__for">Заметный результат за 3–4 месяца</p>
+
+              <p class="plan__price">
+                <span class="plan__amount" data-price>3&nbsp;490&nbsp;₽</span>
+                <span class="plan__period">в месяц</span>
+              </p>
+              <p class="plan__note" data-note>Оплата каждый месяц</p>
+
+              <ul class="plan__features" role="list">
+                <li>8 занятий в месяц по 50 минут</li>
+                <li>Группа до 6 человек</li>
+                <li>Мобильное приложение с уроками</li>
+                <li>Словарь и тренажёр слов</li>
+                <li>1 индивидуальное занятие в месяц</li>
+                <li class="is-off"><span class="visually-hidden">Не входит: </span>Личный куратор</li>
+              </ul>
+
+              <a class="btn btn--primary" href="#signup" data-plan="Регулярный">Записаться на «Регулярный»</a>
+            </article>
+          </li>
+
+          <li class="plan" data-month="5990">
+            <article class="plan__card" aria-labelledby="plan-intensive">
+              <h3 class="plan__name" id="plan-intensive">Интенсив</h3>
+              <p class="plan__for">Быстрый прогресс к цели: работа, переезд, экзамен</p>
+
+              <p class="plan__price">
+                <span class="plan__amount" data-price>5&nbsp;990&nbsp;₽</span>
+                <span class="plan__period">в месяц</span>
+              </p>
+              <p class="plan__note" data-note>Оплата каждый месяц</p>
+
+              <ul class="plan__features" role="list">
+                <li>12 занятий в месяц по 50 минут</li>
+                <li>Мини-группа до 4 человек</li>
+                <li>Мобильное приложение с уроками</li>
+                <li>Словарь и тренажёр слов</li>
+                <li>4 индивидуальных занятия в месяц</li>
+                <li>Личный куратор и план обучения</li>
+              </ul>
+
+              <a class="btn btn--outline" href="#signup" data-plan="Интенсив">Записаться на «Интенсив»</a>
+            </article>
+          </li>
+        </ul>
+
+        <p class="pricing__foot">Не уверены, что выбрать? Начните с бесплатного занятия — преподаватель подскажет подходящий тариф.</p>
+      </div>
+    </section>
+  </main>
+
+  <p class="visually-hidden" id="billing-status" role="status" aria-live="polite"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

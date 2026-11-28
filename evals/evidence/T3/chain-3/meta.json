@@ -1,0 +1,26 @@
+{
+ "cost": 0.263,
+ "turns": 14,
+ "duration_ms": 64487,
+ "in_tokens": 388470,
+ "out_tokens": 9164,
+ "tools": {
+  "Skill": 4,
+  "Read": 1,
+  "Bash": 1,
+  "Write": 3
+ },
+ "skills_called": [
+  "frontend-design:frontend-design",
+  "ui-ux-pro-max",
+  "apple-design",
+  "design-taste-frontend"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T3",
+ "variant": "chain",
+ "rep": 3,
+ "status": "ok",
+ "wall_s": 68.8
+}

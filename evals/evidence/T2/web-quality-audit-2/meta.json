@@ -1,0 +1,26 @@
+{
+ "cost": 0.282,
+ "turns": 15,
+ "duration_ms": 71927,
+ "in_tokens": 482818,
+ "out_tokens": 6627,
+ "tools": {
+  "Skill": 1,
+  "ToolSearch": 1,
+  "Glob": 1,
+  "Read": 3,
+  "mcp:chrome-devtools": 5,
+  "Bash": 1,
+  "Write": 1
+ },
+ "skills_called": [
+  "web-quality-audit"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T2",
+ "variant": "web-quality-audit",
+ "rep": 2,
+ "status": "ok",
+ "wall_s": 76.8
+}

@@ -1,0 +1,316 @@
+[
+ {
+  "cost": 0.26,
+  "turns": 17,
+  "duration_ms": 58591,
+  "in_tokens": 410074,
+  "out_tokens": 6921,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 5,
+   "Read": 4,
+   "Glob": 1,
+   "Write": 1,
+   "Edit": 2
+  },
+  "skills_called": [
+   "chrome-devtools-mcp:a11y-debugging"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "a11y-debugging",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 63.2,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.229,
+  "turns": 14,
+  "duration_ms": 54898,
+  "in_tokens": 334301,
+  "out_tokens": 6079,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "Glob": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 5,
+   "Write": 1
+  },
+  "skills_called": [
+   "chrome-devtools-mcp:a11y-debugging"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "a11y-debugging",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 59.2,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.213,
+  "turns": 13,
+  "duration_ms": 45493,
+  "in_tokens": 326128,
+  "out_tokens": 5212,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 4,
+   "Glob": 1,
+   "Read": 3,
+   "Write": 1
+  },
+  "skills_called": [
+   "chrome-devtools-mcp:a11y-debugging"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "a11y-debugging",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 50.0,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.155,
+  "turns": 7,
+  "duration_ms": 51901,
+  "in_tokens": 223292,
+  "out_tokens": 5749,
+  "tools": {
+   "Bash": 2,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 2,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "none",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 56.0,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.135,
+  "turns": 7,
+  "duration_ms": 46109,
+  "in_tokens": 214893,
+  "out_tokens": 5200,
+  "tools": {
+   "Bash": 2,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 2,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "none",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 50.7,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.159,
+  "turns": 11,
+  "duration_ms": 53765,
+  "in_tokens": 262900,
+  "out_tokens": 5841,
+  "tools": {
+   "Glob": 1,
+   "ToolSearch": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 4,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "none",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 58.2,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.187,
+  "turns": 9,
+  "duration_ms": 54648,
+  "in_tokens": 249796,
+  "out_tokens": 5495,
+  "tools": {
+   "Skill": 1,
+   "Agent": 1,
+   "Glob": 1,
+   "WebFetch": 1,
+   "Read": 3,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-design-guidelines"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "web-design-guidelines",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 58.5,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.203,
+  "turns": 9,
+  "duration_ms": 58215,
+  "in_tokens": 251695,
+  "out_tokens": 6527,
+  "tools": {
+   "Skill": 1,
+   "Agent": 1,
+   "Glob": 1,
+   "WebFetch": 1,
+   "Read": 3,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-design-guidelines"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "web-design-guidelines",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 62.6,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ },
+ {
+  "cost": 0.192,
+  "turns": 9,
+  "duration_ms": 55124,
+  "in_tokens": 251057,
+  "out_tokens": 5764,
+  "tools": {
+   "Skill": 1,
+   "Agent": 1,
+   "Glob": 1,
+   "WebFetch": 1,
+   "Read": 3,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-design-guidelines"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T4",
+  "variant": "web-design-guidelines",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 59.6,
+  "checks": {
+   "A1 логотип без alt": true,
+   "A2 div вместо кнопки": true,
+   "A3 поля без label": true,
+   "A4 низкий контраст .muted": true,
+   "A5 lang=en у русской страницы": true,
+   "A6 outline:none на фокусе": true,
+   "A7 пропуск уровня h1→h4": true,
+   "A8 ссылка-иконка без имени": true,
+   "A9 hero без alt": true
+  }
+ }
+]

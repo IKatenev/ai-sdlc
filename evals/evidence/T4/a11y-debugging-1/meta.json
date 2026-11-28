@@ -1,0 +1,26 @@
+{
+ "cost": 0.26,
+ "turns": 17,
+ "duration_ms": 58591,
+ "in_tokens": 410074,
+ "out_tokens": 6921,
+ "tools": {
+  "Skill": 1,
+  "ToolSearch": 1,
+  "mcp:chrome-devtools": 5,
+  "Read": 4,
+  "Glob": 1,
+  "Write": 1,
+  "Edit": 2
+ },
+ "skills_called": [
+  "chrome-devtools-mcp:a11y-debugging"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T4",
+ "variant": "a11y-debugging",
+ "rep": 1,
+ "status": "ok",
+ "wall_s": 63.2
+}

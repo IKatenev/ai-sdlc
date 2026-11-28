@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Домострой — ремонт квартир</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="js/app.js"></script>
+<script src="https://www.google.com/recaptcha/api.js"></script>
+</head>
+<body>
+<header class="header">
+  <img src="img/missing-logo.png" class="logo">
+  <nav class="nav">
+    <a href="index.html">Главная</a>
+    <a href="about.html?utm_source=main&utm_medium=menu">О компании</a>
+    <a href="#contacts">Контакты</a>
+    <a href="https://t.me/domostroy_spb"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2aabee"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Ремонт квартир под ключ в Санкт-Петербурге</h1>
+    <h4>Гарантия 5 лет, смета за 1 день</h4>
+    <img src="img/hero.png" loading="lazy" class="hero__img">
+    <div class="cta" onclick="openForm()">Рассчитать стоимость</div>
+  </section>
+
+  <section class="promo">
+    <p>Скидка 10% на ремонт под ключ до конца месяца. Успейте оставить заявку!</p>
+  </section>
+
+  <section class="works">
+    <h1>Наши работы</h1>
+    <p class="muted">Более 300 объектов в Санкт-Петербурге и Ленинградской области с 2012 года.</p>
+    <img src="http://example.com/badge.png" alt="Сертификат СРО">
+  </section>
+
+  <section class="form" id="contacts">
+    <h2>Оставьте заявку</h2>
+    <form action="send.php" method="post">
+      <input type="text" name="name" placeholder="Ваше имя">
+      <input type="tel" name="phone" placeholder="Телефон">
+      <div class="g-recaptcha" data-sitekey="6Lc_placeholder"></div>
+      <button type="submit" class="calc">Отправить</button>
+    </form>
+    <p>ООО «Домострой», Санкт-Петербург, Лиговский пр., 50. Тел.: +7 (812) 000-00-00. Пн–Сб 9:00–20:00.</p>
+  </section>
+</main>
+<footer class="footer"><p class="muted">© 2012–2026 Домострой</p></footer>
+</body>
+</html>

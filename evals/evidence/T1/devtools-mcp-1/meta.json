@@ -1,0 +1,22 @@
+{
+ "cost": 0.234,
+ "turns": 23,
+ "duration_ms": 42036,
+ "in_tokens": 693268,
+ "out_tokens": 4786,
+ "tools": {
+  "ToolSearch": 1,
+  "mcp:chrome-devtools": 18,
+  "Bash": 1,
+  "Grep": 1,
+  "Write": 1
+ },
+ "skills_called": [],
+ "denials": 0,
+ "is_error": false,
+ "test": "T1",
+ "variant": "devtools-mcp",
+ "rep": 1,
+ "status": "ok",
+ "wall_s": 46.5
+}

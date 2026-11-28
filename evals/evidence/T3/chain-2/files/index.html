@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы — Speakly, онлайн-школа английского</title>
+  <meta name="description" content="Три тарифа Speakly: «Старт», «Регулярный» и «Интенсив». Оплата помесячно или за год со скидкой 20%.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="plans" id="plans" aria-labelledby="plans-title">
+      <div class="plans__inner">
+        <header class="plans__head">
+          <h1 class="plans__title" id="plans-title">Выберите, сколько говорить в неделю</h1>
+          <p class="plans__lead">Занятия по видео, в удобное время и с телефона. Отменить или сменить тариф можно в любой момент.</p>
+
+          <div class="switch" role="group" aria-label="Период оплаты">
+            <button type="button" class="switch__btn" data-period="month" aria-pressed="true">Помесячно</button>
+            <button type="button" class="switch__btn" data-period="year" aria-pressed="false">
+              За год <span class="switch__badge">−20%</span>
+            </button>
+            <span class="switch__thumb" aria-hidden="true"></span>
+          </div>
+        </header>
+
+        <ul class="plans__list">
+          <li class="plan" data-month="1990" data-year="1592">
+            <h2 class="plan__name">Старт</h2>
+            <p class="plan__for">Чтобы вернуться к английскому без спешки</p>
+            <p class="plan__price">
+              <span class="plan__amount"><span class="js-amount">1 990</span> ₽</span>
+              <span class="plan__per">в месяц</span>
+            </p>
+            <p class="plan__note js-note">Оплата каждый месяц</p>
+            <ul class="plan__features">
+              <li>4 групповых урока в месяц</li>
+              <li>Группа до 8 человек</li>
+              <li>Приложение с домашними заданиями</li>
+              <li>Записи уроков на 30 дней</li>
+            </ul>
+            <a class="btn" href="#signup" data-plan="Старт">Записаться на «Старт»</a>
+          </li>
+
+          <li class="plan plan--featured" data-month="3490" data-year="2792">
+            <p class="plan__tag">Выбирают чаще всего</p>
+            <h2 class="plan__name">Регулярный</h2>
+            <p class="plan__for">Для заметного прогресса за 3–4 месяца</p>
+            <p class="plan__price">
+              <span class="plan__amount"><span class="js-amount">3 490</span> ₽</span>
+              <span class="plan__per">в месяц</span>
+            </p>
+            <p class="plan__note js-note">Оплата каждый месяц</p>
+            <ul class="plan__features">
+              <li>8 групповых уроков в месяц</li>
+              <li>2 индивидуальных занятия с преподавателем</li>
+              <li>Разговорный клуб каждую неделю</li>
+              <li>Записи уроков без срока хранения</li>
+              <li>Личный план обучения</li>
+            </ul>
+            <a class="btn btn--accent" href="#signup" data-plan="Регулярный">Записаться на «Регулярный»</a>
+          </li>
+
+          <li class="plan" data-month="5990" data-year="4792">
+            <h2 class="plan__name">Интенсив</h2>
+            <p class="plan__for">Для собеседования, переезда или экзамена</p>
+            <p class="plan__price">
+              <span class="plan__amount"><span class="js-amount">5 990</span> ₽</span>
+              <span class="plan__per">в месяц</span>
+            </p>
+            <p class="plan__note js-note">Оплата каждый месяц</p>
+            <ul class="plan__features">
+              <li>12 групповых уроков в месяц</li>
+              <li>8 индивидуальных занятий</li>
+              <li>Проверка письменных работ за 24 часа</li>
+              <li>Подготовка к собеседованию и экзаменам</li>
+              <li>Куратор в мессенджере</li>
+            </ul>
+            <a class="btn" href="#signup" data-plan="Интенсив">Записаться на «Интенсив»</a>
+          </li>
+        </ul>
+
+        <p class="plans__foot">Первое занятие бесплатно. Если формат не подойдёт, вернём оплату в течение 14 дней.</p>
+        <p class="sr-only" id="plans-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

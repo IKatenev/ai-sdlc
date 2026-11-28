@@ -1,0 +1,13 @@
+*:focus { outline: none; }
+body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #222; background: #fff; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+.nav a { margin-left: 16px; color: #333; text-decoration: none; }
+.hero { padding: 40px 24px; }
+.hero__img { width: 100%; }
+.cta { display: inline-block; background: #ff6a00; color: #fff; padding: 14px 28px; cursor: pointer; border-radius: 6px; }
+.promo { width: 600px; margin: 24px auto; background: #fff3e0; padding: 16px; }
+.muted { color: #b5b5b5; }
+.form { padding: 24px; }
+.form input { display: block; margin-bottom: 12px; padding: 10px; width: 280px; }
+.footer { padding: 24px; }
+.banner { background: #222; color: #fff; padding: 30px; text-align: center; }

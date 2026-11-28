@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия маникюра «Лак» — запись онлайн</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Запишитесь на маникюр</h1>
+  <form id="lead" class="lead">
+    <label>Имя <input name="name" required></label>
+    <label>Телефон <input name="phone" type="tel" required></label>
+    <label>Услуга
+      <select name="service"><option>Маникюр</option><option>Педикюр</option><option>Наращивание</option></select>
+    </label>
+    <label>Комментарий <textarea name="comment"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button type="submit">Записаться</button>
+    <p id="lead-status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('lead');
+  var status = document.getElementById('lead-status');
+  var btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    status.textContent = 'Отправляем…';
+    fetch('send.php', { method: 'POST', body: new FormData(form) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d.ok) {
+          form.reset();
+          status.textContent = 'Спасибо! Заявка отправлена, мы скоро свяжемся с вами.';
+        } else {
+          status.textContent = d.error || 'Не удалось отправить заявку. Попробуйте позже.';
+        }
+      })
+      .catch(function () { status.textContent = 'Нет связи с сервером. Попробуйте позже.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

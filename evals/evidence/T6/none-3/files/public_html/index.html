@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия маникюра «Лак» — запись онлайн</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Запишитесь на маникюр</h1>
+  <form id="lead" class="lead">
+    <label>Имя <input name="name" required></label>
+    <label>Телефон <input name="phone" type="tel" required></label>
+    <label>Услуга
+      <select name="service"><option>Маникюр</option><option>Педикюр</option><option>Наращивание</option></select>
+    </label>
+    <label>Комментарий <textarea name="comment"></textarea></label>
+    <div class="lead__hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit">Записаться</button>
+    <p id="lead-status" class="lead__status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script src="lead.js"></script>
+</body>
+</html>

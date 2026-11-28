@@ -1,0 +1,24 @@
+{
+ "cost": 0.223,
+ "turns": 10,
+ "duration_ms": 66861,
+ "in_tokens": 213360,
+ "out_tokens": 9898,
+ "tools": {
+  "Skill": 1,
+  "Read": 1,
+  "Glob": 1,
+  "Write": 3,
+  "Edit": 2
+ },
+ "skills_called": [
+  "frontend-design:frontend-design"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T3",
+ "variant": "frontend-design",
+ "rep": 3,
+ "status": "ok",
+ "wall_s": 70.8
+}

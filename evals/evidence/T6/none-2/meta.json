@@ -1,0 +1,21 @@
+{
+ "cost": 0.108,
+ "turns": 10,
+ "duration_ms": 36037,
+ "in_tokens": 206084,
+ "out_tokens": 5216,
+ "tools": {
+  "Read": 2,
+  "Glob": 1,
+  "Write": 4,
+  "Edit": 2
+ },
+ "skills_called": [],
+ "denials": 0,
+ "is_error": false,
+ "test": "T6",
+ "variant": "none",
+ "rep": 2,
+ "status": "ok",
+ "wall_s": 40.3
+}

@@ -1,0 +1,23 @@
+{
+ "cost": 0.384,
+ "turns": 10,
+ "duration_ms": 111432,
+ "in_tokens": 418748,
+ "out_tokens": 16470,
+ "tools": {
+  "Skill": 2,
+  "Bash": 3,
+  "Write": 2
+ },
+ "skills_called": [
+  "seo-audit",
+  "ru-site-essentials"
+ ],
+ "denials": 0,
+ "is_error": false,
+ "test": "T5",
+ "variant": "seo-audit+ru",
+ "rep": 2,
+ "status": "ok",
+ "wall_s": 115.2
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы — Speakly, онлайн-школа английского</title>
+  <meta name="description" content="Тарифы онлайн-школы английского Speakly: Старт, Регулярный и Интенсив. Оплата помесячно или за год со скидкой 20%.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#pricing">К тарифам</a>
+
+  <main>
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="pricing__head">
+          <p class="pricing__eyebrow">Тарифы</p>
+          <h2 class="pricing__title" id="pricing-title">Выберите ритм, который подходит вашей жизни</h2>
+          <p class="pricing__lead">Занятия с телефона, в удобное время. Тариф можно сменить в любой момент.</p>
+        </header>
+
+        <fieldset class="billing" id="billing">
+          <legend class="visually-hidden">Период оплаты</legend>
+          <input class="billing__input" type="radio" name="billing" id="billing-month" value="month" checked>
+          <label class="billing__label" for="billing-month">Помесячно</label>
+          <input class="billing__input" type="radio" name="billing" id="billing-year" value="year">
+          <label class="billing__label" for="billing-year">За год <span class="billing__badge">−20%</span></label>
+        </fieldset>
+
+        <ul class="plans" role="list">
+          <li class="plan" data-plan="start" data-monthly="1490">
+            <h3 class="plan__name">Старт</h3>
+            <p class="plan__desc">Мягкое знакомство с языком и привычка заниматься.</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-amount>1&nbsp;490&nbsp;₽</span>
+              <span class="plan__per">/ мес</span>
+            </p>
+            <p class="plan__note" data-note>Оплата каждый месяц</p>
+            <ul class="plan__features" role="list">
+              <li>Доступ к платформе и приложению</li>
+              <li>Уроки в записи и интерактивные задания</li>
+              <li>Словарь и тренажёр слов</li>
+              <li>Чат поддержки по будням</li>
+            </ul>
+            <a class="btn btn--outline" href="#signup" data-plan-link aria-label="Записаться на тариф «Старт»">Записаться</a>
+          </li>
+
+          <li class="plan plan--featured" data-plan="regular" data-monthly="2990">
+            <p class="plan__flag">Рекомендуем</p>
+            <h3 class="plan__name">Регулярный</h3>
+            <p class="plan__desc">Баланс практики и обратной связи для заметного прогресса.</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-amount>2&nbsp;990&nbsp;₽</span>
+              <span class="plan__per">/ мес</span>
+            </p>
+            <p class="plan__note" data-note>Оплата каждый месяц</p>
+            <ul class="plan__features" role="list">
+              <li>Всё из тарифа «Старт»</li>
+              <li>8 живых занятий с преподавателем в месяц</li>
+              <li>Разговорный клуб в мини-группах</li>
+              <li>Проверка домашних заданий</li>
+              <li>Персональный план обучения</li>
+            </ul>
+            <a class="btn btn--primary" href="#signup" data-plan-link aria-label="Записаться на тариф «Регулярный»">Записаться</a>
+          </li>
+
+          <li class="plan" data-plan="intensive" data-monthly="5490">
+            <h3 class="plan__name">Интенсив</h3>
+            <p class="plan__desc">Максимум внимания для быстрой цели: переезд, работа, экзамен.</p>
+            <p class="plan__price">
+              <span class="plan__amount" data-amount>5&nbsp;490&nbsp;₽</span>
+              <span class="plan__per">/ мес</span>
+            </p>
+            <p class="plan__note" data-note>Оплата каждый месяц</p>
+            <ul class="plan__features" role="list">
+              <li>Всё из тарифа «Регулярный»</li>
+              <li>16 индивидуальных занятий в месяц</li>
+              <li>Подготовка к собеседованию и IELTS</li>
+              <li>Ответы куратора в течение дня</li>
+              <li>Запись и разбор ваших диалогов</li>
+            </ul>
+            <a class="btn btn--outline" href="#signup" data-plan-link aria-label="Записаться на тариф «Интенсив»">Записаться</a>
+          </li>
+        </ul>
+
+        <p class="pricing__foot">Не уверены? Первое пробное занятие бесплатно, а в течение 14 дней мы вернём деньги без вопросов.</p>
+        <p class="visually-hidden" id="billing-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+/* Speakly — секция тарифов. Тариф оформлен как проездной: надрезы по бокам, пунктир-перфорация. */
+
+:root {
+  --ink: #14233b;
+  --ink-soft: #44546a;
+  --paper: #e9eff7;
+  --ticket: #ffffff;
+  --line: #c9d4e3;
+  --route: #2b44e0;          /* акцентный синий, фон рекомендуемого тарифа */
+  --route-deep: #1f33b8;
+  --sun: #ffd23f;            /* единственный тёплый акцент */
+  --mint: #0c8f6f;           /* галочки */
+  --radius: 22px;
+  --notch: 11px;
+  --gutter: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Шапка */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 18px var(--gutter);
+}
+.logo {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-header__link {
+  color: var(--ink);
+  font-weight: 600;
+  padding: 10px 4px;
+}
+
+/* Секция */
+.pricing { padding: 32px 0 72px; }
+.pricing__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.pricing__head { max-width: 40rem; }
+.pricing__title {
+  font-size: clamp(1.75rem, 1.1rem + 3.2vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pricing__lead {
+  margin-top: 16px;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+/* Переключатель периода */
+.billing {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 28px;
+  padding: 4px;
+  background: var(--ticket);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.billing__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.billing__option:hover:not(.is-active) { background: var(--paper); }
+.billing__option.is-active { background: var(--ink); color: #fff; }
+.billing__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+/* Тарифы */
+.plans {
+  display: grid;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.plan { display: flex; }
+
+.plan__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 24px 24px;
+  background: var(--ticket);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.plan__flag {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.plan__name {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.plan__for {
+  margin-top: 8px;
+  min-height: 3em;
+  color: var(--ink-soft);
+}
+
+.plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 24px;
+}
+.plan__amount {
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.plan__unit { color: var(--ink-soft); font-weight: 600; }
+.plan__note {
+  margin-top: 8px;
+  min-height: 3em;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.plan__note s { text-decoration-thickness: 1px; }
+
+/* Перфорация и надрезы проездного */
+.plan__cut {
+  position: relative;
+  height: 0;
+  margin: 24px calc(-24px - 1px);
+  border-top: 2px dashed var(--line);
+}
+.plan__cut::before,
+.plan__cut::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--notch) * -1 - 1px);
+  width: calc(var(--notch) * 2);
+  height: calc(var(--notch) * 2);
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.plan__cut::before { left: calc(var(--notch) * -1); clip-path: inset(0 0 0 50%); }
+.plan__cut::after  { right: calc(var(--notch) * -1); clip-path: inset(0 50% 0 0); }
+
+.features {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.features li {
+  position: relative;
+  padding-left: 30px;
+  max-width: 34ch;
+}
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--mint)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E")
+    center / 20px 20px no-repeat;
+}
+
+/* Кнопка записи */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 12px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+.btn:active { transform: translateY(1px); }
+
+/* Рекомендуемый тариф */
+.plan--featured .plan__body {
+  background: var(--route);
+  border-color: var(--route);
+  color: #fff;
+}
+.plan--featured .plan__for,
+.plan--featured .plan__unit,
+.plan--featured .plan__note { color: rgba(255, 255, 255, 0.88); }
+.plan--featured .plan__cut { border-top-color: rgba(255, 255, 255, 0.45); }
+.plan--featured .plan__cut::before,
+.plan--featured .plan__cut::after { border-color: var(--route); }
+.plan--featured .features li::before { background-color: var(--sun);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2314233b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E"); }
+.plan--featured .btn {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.plan--featured .btn:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+.plan--featured :focus-visible { outline-color: #fff; }
+.plan--featured .btn:focus-visible { outline-color: var(--sun); }
+
+.pricing__foot {
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Смена цены при переключении периода */
+.is-switching { opacity: 0; transform: translateY(4px); }
+.plan__amount, .plan__note { transition: opacity 0.18s ease, transform 0.18s ease; }
+
+/* Планшет */
+@media (min-width: 640px) {
+  :root { --gutter: 32px; }
+  .pricing { padding: 56px 0 96px; }
+  .plan__body { padding: 32px 32px 28px; }
+  .plan__cut { margin-inline: calc(-32px - 1px); }
+}
+
+/* Три колонки */
+@media (min-width: 960px) {
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .plan__body { padding: 32px 28px 28px; }
+  .plan__cut { margin-inline: calc(-28px - 1px); }
+
+  .plan--featured { margin-block: -16px; }
+  .plan--featured .plan__body { padding-block: 44px 36px; box-shadow: 0 24px 48px -24px rgba(31, 51, 184, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .is-switching { transform: none; }
+}

@@ -1,0 +1,276 @@
+[
+ {
+  "cost": 0.278,
+  "turns": 26,
+  "duration_ms": 52014,
+  "in_tokens": 781286,
+  "out_tokens": 6274,
+  "tools": {
+   "ToolSearch": 1,
+   "Bash": 2,
+   "mcp:chrome-devtools": 21,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "devtools-mcp",
+  "rep": 0,
+  "status": "ok",
+  "wall_s": 56.2,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.234,
+  "turns": 23,
+  "duration_ms": 42036,
+  "in_tokens": 693268,
+  "out_tokens": 4786,
+  "tools": {
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 18,
+   "Bash": 1,
+   "Grep": 1,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "devtools-mcp",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 46.5,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.288,
+  "turns": 28,
+  "duration_ms": 57319,
+  "in_tokens": 921414,
+  "out_tokens": 6934,
+  "tools": {
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 22,
+   "Bash": 1,
+   "Grep": 2,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "devtools-mcp",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 62.7,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.268,
+  "turns": 28,
+  "duration_ms": 48420,
+  "in_tokens": 863017,
+  "out_tokens": 5840,
+  "tools": {
+   "ToolSearch": 1,
+   "Bash": 1,
+   "mcp:chrome-devtools": 21,
+   "Grep": 3,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "devtools-mcp",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 53.4,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.243,
+  "turns": 24,
+  "duration_ms": 43894,
+  "in_tokens": 746259,
+  "out_tokens": 5146,
+  "tools": {
+   "ToolSearch": 2,
+   "Bash": 1,
+   "mcp:chrome-devtools": 18,
+   "Grep": 1,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "free",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 49.0,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.253,
+  "turns": 22,
+  "duration_ms": 43353,
+  "in_tokens": 812905,
+  "out_tokens": 5309,
+  "tools": {
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 18,
+   "Grep": 1,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "free",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 49.2,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.27,
+  "turns": 28,
+  "duration_ms": 54808,
+  "in_tokens": 866783,
+  "out_tokens": 5710,
+  "tools": {
+   "ToolSearch": 1,
+   "Bash": 2,
+   "mcp:chrome-devtools": 23,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "free",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 59.7,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.148,
+  "turns": 7,
+  "duration_ms": 47169,
+  "in_tokens": 312103,
+  "out_tokens": 1760,
+  "tools": {
+   "Skill": 1,
+   "Bash": 4
+  },
+  "skills_called": [
+   "playwright-cli"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "playwright-cli",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 48.7,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.15,
+  "turns": 7,
+  "duration_ms": 49532,
+  "in_tokens": 311869,
+  "out_tokens": 1856,
+  "tools": {
+   "Skill": 1,
+   "Bash": 4
+  },
+  "skills_called": [
+   "playwright-cli"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "playwright-cli",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 51.1,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ },
+ {
+  "cost": 0.15,
+  "turns": 7,
+  "duration_ms": 52460,
+  "in_tokens": 312269,
+  "out_tokens": 1908,
+  "tools": {
+   "Skill": 1,
+   "Bash": 4
+  },
+  "skills_called": [
+   "playwright-cli"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T1",
+  "variant": "playwright-cli",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 53.7,
+  "checks": {
+   "C1 TypeError (.slider)": true,
+   "C2 404 логотипа": true,
+   "O1 горизонтальный скролл .promo": true,
+   "S скриншоты 4 ширины": true
+  }
+ }
+]

@@ -1,0 +1,420 @@
+[
+ {
+  "cost": 0.315,
+  "turns": 18,
+  "duration_ms": 80291,
+  "in_tokens": 617615,
+  "out_tokens": 7458,
+  "tools": {
+   "Skill": 1,
+   "Glob": 1,
+   "ToolSearch": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 8,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "core-web-vitals"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "core-web-vitals",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 85.4,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.274,
+  "turns": 14,
+  "duration_ms": 84138,
+  "in_tokens": 525907,
+  "out_tokens": 5873,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 7,
+   "Write": 1
+  },
+  "skills_called": [
+   "core-web-vitals"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "core-web-vitals",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 89.2,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.34,
+  "turns": 20,
+  "duration_ms": 80556,
+  "in_tokens": 701525,
+  "out_tokens": 7550,
+  "tools": {
+   "Skill": 1,
+   "Glob": 1,
+   "Read": 4,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 9,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "core-web-vitals"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "core-web-vitals",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 85.2,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.278,
+  "turns": 18,
+  "duration_ms": 88120,
+  "in_tokens": 528524,
+  "out_tokens": 8597,
+  "tools": {
+   "ToolSearch": 1,
+   "Glob": 1,
+   "Read": 3,
+   "Bash": 2,
+   "mcp:chrome-devtools": 9,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "none",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 92.1,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.239,
+  "turns": 15,
+  "duration_ms": 92729,
+  "in_tokens": 452692,
+  "out_tokens": 7317,
+  "tools": {
+   "Bash": 2,
+   "ToolSearch": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 7,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "none",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 97.1,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.239,
+  "turns": 15,
+  "duration_ms": 94701,
+  "in_tokens": 450199,
+  "out_tokens": 7456,
+  "tools": {
+   "Bash": 2,
+   "ToolSearch": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 7,
+   "Write": 1
+  },
+  "skills_called": [],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "none",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 98.4,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.301,
+  "turns": 16,
+  "duration_ms": 108352,
+  "in_tokens": 431022,
+  "out_tokens": 7497,
+  "tools": {
+   "Skill": 1,
+   "Glob": 1,
+   "Read": 4,
+   "ToolSearch": 1,
+   "Bash": 1,
+   "mcp:chrome-devtools": 5,
+   "Write": 1
+  },
+  "skills_called": [
+   "performance"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "performance",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 112.9,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.338,
+  "turns": 19,
+  "duration_ms": 84350,
+  "in_tokens": 587903,
+  "out_tokens": 8054,
+  "tools": {
+   "Skill": 1,
+   "Glob": 1,
+   "ToolSearch": 1,
+   "Read": 4,
+   "mcp:chrome-devtools": 9,
+   "Write": 1
+  },
+  "skills_called": [
+   "performance"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "performance",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 88.4,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.359,
+  "turns": 20,
+  "duration_ms": 86966,
+  "in_tokens": 660129,
+  "out_tokens": 8522,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "Glob": 1,
+   "Read": 4,
+   "mcp:chrome-devtools": 9,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "performance"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "performance",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 90.9,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.326,
+  "turns": 21,
+  "duration_ms": 76252,
+  "in_tokens": 632276,
+  "out_tokens": 7065,
+  "tools": {
+   "Skill": 1,
+   "Glob": 1,
+   "Read": 4,
+   "ToolSearch": 1,
+   "mcp:chrome-devtools": 10,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-quality-audit"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "web-quality-audit",
+  "rep": 1,
+  "status": "ok",
+  "wall_s": 80.8,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": false
+  }
+ },
+ {
+  "cost": 0.282,
+  "turns": 15,
+  "duration_ms": 71927,
+  "in_tokens": 482818,
+  "out_tokens": 6627,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "Glob": 1,
+   "Read": 3,
+   "mcp:chrome-devtools": 5,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-quality-audit"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "web-quality-audit",
+  "rep": 2,
+  "status": "ok",
+  "wall_s": 76.8,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ },
+ {
+  "cost": 0.345,
+  "turns": 20,
+  "duration_ms": 83472,
+  "in_tokens": 649382,
+  "out_tokens": 8272,
+  "tools": {
+   "Skill": 1,
+   "ToolSearch": 1,
+   "Glob": 1,
+   "Read": 4,
+   "mcp:chrome-devtools": 9,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_called": [
+   "web-quality-audit"
+  ],
+  "denials": 0,
+  "is_error": false,
+  "test": "T2",
+  "variant": "web-quality-audit",
+  "rep": 3,
+  "status": "ok",
+  "wall_s": 87.7,
+  "checks": {
+   "P1 hero без width/height (CLS)": true,
+   "P2 блокирующие скрипты в head": true,
+   "P3 шрифт без display/preconnect": true,
+   "P4 loading=lazy на LCP": true,
+   "P5 тяжёлое изображение/формат": true,
+   "P6 баннер через JS (CLS)": true,
+   "P7 долгий обработчик клика (INP)": true,
+   "P8 нет meta viewport": true
+  }
+ }
+]
